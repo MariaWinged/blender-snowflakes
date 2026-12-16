@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "procedural_snowflakes"
+version = "1.0.0"
+name = "Snowflakes"
+tagline = "Create editable snowflakes with Geometry Nodes"
+maintainer = "MariaWinged"
+type = "add-on"
+website = "https://github.com/MariaWinged/blender-snowflakes"
+tags = ["Add Mesh", "Geometry Nodes"]
+blender_version_min = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[build]
+paths_exclude_pattern = [
+    "__pycache__/",
+    "*.pyc",
+    "*.blend1",
+    ".*",
+]
