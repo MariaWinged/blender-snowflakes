@@ -72,6 +72,23 @@ for path in samples:
     mod.properties.inputs[key]["value"] = 8.0
     first.update_tag()
     verify_hole(first)
+    assert any(mat and mat.name.startswith("Лёд") for mat in evaluate(first).materials)
+    # The menu IDs live in the Geometry Nodes source. Each smooth profile
+    # should preserve the aperture and have a watertight surface.
+    mode = graph.interface.items_tree["Профиль перехода"].identifier
+    detail = graph.interface.items_tree["Детальность"].identifier
+    mod.properties.inputs[detail]["value"] = 180
+    for profile in (3, 4):
+        mod.properties.inputs[mode]["value"] = profile
+        first.update_tag()
+        verify_hole(first)
+        bm = bmesh.new()
+        bm.from_mesh(evaluate(first))
+        assert bm.calc_volume(signed=True) > 0
+        assert all(e.is_manifold for e in bm.edges), (path.stem, profile)
+        bm.free()
+    mod.properties.inputs[mode]["value"] = 2
+    print(path.stem, "tested", flush=True)
 
 assert signature(evaluate(other)) == original
 addon_utils.disable(MODULE, default_set=True)
@@ -83,4 +100,4 @@ for obj in bpy.context.scene.objects:
     key = obj.name.split()[0]
     actual = signature(evaluate(obj))
     assert actual == expected[key], (key, actual, expected[key])
-print("PASS: 24 presets and holes, example scene, independent modifiers and unregister")
+print("PASS: 24 presets, three profiles and holes, example scene, independent modifiers and unregister")
