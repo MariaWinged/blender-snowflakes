@@ -1,112 +1,146 @@
-# Snowflakes для Blender
+# Snowflakes for Blender
 
-Генератор снежинок на Geometry Nodes. Добавьте снежинку в позицию 3D-курсора и настройте лучи, ветви, перемычки, толщину и отверстие в центре. У каждого объекта свои параметры. Для работы не нужны сеть, MCP и дополнительные Python-пакеты.
+**English** · [Russian](README.ru.md)
 
-[Релизы](https://github.com/MariaWinged/blender-snowflakes/releases) · [33 отдельных примера](examples/)
+Create editable snowflakes with Geometry Nodes. Shape each arm, taper the branches, add raised ridges and cut a hole through the center. Each snowflake has its own settings, including a procedural ice material. The add-on runs offline without extra Python packages.
 
-![24 снежинки, созданные генератором](examples/gallery.png)
+[Download the add-on](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/procedural_snowflakes-1.4.0.zip) · [Browse 33 examples](examples/) · [All releases](https://github.com/MariaWinged/blender-snowflakes/releases)
 
-## Установка
+![Polar Night, a six-armed ice crystal with fine growth lines, rendered in Cycles](examples/previews/D01.png)
 
-Потребуется Blender 5.3 или новее. Версия 1.3.0 проверена в Blender 5.3.1 под Windows.
+## Install and create your first snowflake
 
-1. Скачайте [procedural_snowflakes-1.3.0.zip](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.3.0/procedural_snowflakes-1.3.0.zip) и оставьте архив упакованным.
-2. В Blender откройте **Edit → Preferences → Add-ons**. В меню справа вверху выберите **Install from Disk…** и укажите ZIP.
-3. Убедитесь, что **Snowflakes** включён.
-4. В режиме **Object Mode** нажмите **Shift+A → Mesh → Снежинка (Snowflake)**. Команду также можно найти через **F3** по слову `Snowflake`.
-5. Выберите созданный объект и откройте вкладку модификаторов с гаечным ключом.
+**Requires Blender 5.3 or later.** Snowflakes 1.4.0 was tested in Blender 5.3.1 on Windows.
 
-## Рельеф и рисунок льда
+1. Download [procedural_snowflakes-1.4.0.zip](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/procedural_snowflakes-1.4.0.zip). Keep the ZIP intact.
+2. Open **Edit → Preferences → Add-ons** in Blender. In the top-right menu, choose **Install from Disk…** and select the ZIP.
+3. Make sure **Snowflakes** is enabled. To follow this guide in English, expand the add-on preferences and set **Language** to **English**.
+4. In **Object Mode**, press **Shift+A → Mesh → Snowflake**. You can also press **F3** and search for `Snowflake`. The new object appears at the 3D cursor.
+5. Select the snowflake and open **Modifiers** (the wrench icon) in the Properties editor.
 
-![Полярная ночь в Cycles](examples/previews/D01.png)
+## Choose the interface language
 
-Пример [D01 «Полярная ночь»](examples/relief/D01.json) показывает оба уровня детализации. Для быстрого старта откройте [отдельную сцену с тремя вариантами](examples/Snowflakes-Relief.blend) и выберите нужную снежинку. На старых моделях новые эффекты изначально выключены.
+Open **Edit → Preferences → Add-ons**, expand **Snowflakes** and choose **Language**.
 
-**Кристаллический рельеф** меняет сетку и сохраняется при экспорте геометрии.
+- **Auto** follows Blender’s interface language. It uses Russian for a Russian interface and English for other languages.
+- **English** and **Russian** override this setting for Snowflakes alone.
 
-- **Высота гребня** поднимает ребро по оси луча симметрично с обеих сторон. При значении 0,5 полная толщина на оси прямого участка возрастает в полтора раза. На стыках с сердцевиной или другими деталями видна верхняя поверхность объединённой формы.
-- **Длина пластины** задаёт протяжённость гранёных пластин от центра. Ноль отключает их. Ширина и толщина регулируются отдельно.
-- **Луч с ромбом** добавляет между основными лучами тонкие иглы с ромбовидными наконечниками. Значение задаёт длину в долях радиуса. Толщина зависит от поля «Вставки и цветок». В центре можно сделать сквозное отверстие.
-- Пример начальных настроек для шести лучей — высота гребня 0,4, длина пластины 0,44, ширина 0,24, толщина 0,11 и длина луча с ромбом 0,74.
+The language setting updates the add-on menus, modifier panels, control labels, tooltips and transition options. You can change it without changing the geometry or material settings. Use **Object → Upgrade Snowflakes** for objects from earlier versions. The examples ship with English labels and work without the add-on. Existing object and material names stay as saved. The JSON keys use English in both modes.
 
-**Рисунок кристалла** работает через встроенный материал «Лёд • Snowflakes». Для просмотра используйте Cycles → Rendered. Рисунок вычисляется по локальным координатам до поворота и масштабирования. Он следует за числом лучей и не требует UV-развёртки или файлов текстур.
+## Try the examples
 
-- **Продольные линии** подчёркивают гребни. **Угловые линии** повторяют контуры пластин и ромбов. Для них включите соответствующие детали. **Грани у вершины** наносят угловой орнамент у конца луча.
-- **Штрихи роста** и **Частота штрихов** управляют поперечными полосами на внешних ветвях. Начните со значений 0,3 и 16. Небольшие отклонения создаёт процедурный шум.
-- **Глубина рисунка** управляет силой Bump, **Белизна линий** добавляет матовость, **Свечение линий** подсвечивает прожилки и центр. Можно обнулить белизну и свечение, чтобы увидеть рисунок только в отражениях. В режиме Solid и при экспорте STL микрорельефа нет.
-- Граф материала доступен в Shader Editor. В группе «Лёд • линии роста» можно править процедурные маски. Обычный «Рельеф льда» в разделе материала по-прежнему управляет зернистостью всей поверхности.
+[Download the 33 examples](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/snowflakes-examples-1.4.0.zip) and extract this separate ZIP. Open any of the four Blender files and select an object to edit it. The node graphs are embedded, so the examples work even without the add-on.
 
-## Заострённые лучи и линейное изменение сечения
-
-Откройте **Острие и линейный профиль** в модификаторе. По умолчанию пирамида выключена, а все множители равны 1.
-
-- **Пирамида** заменяет кончик основного луча четырёхгранным остриём. На вершине ширина и толщина сходятся в ноль. Параметр **Длина острия, %** задаёт долю луча от 2 до 100%. При 100% луч целиком становится пирамидой и используются только размеры у центра.
-- **Основание, %** сдвигает промежуточное сечение от начала стержня до начала пирамиды. Если она выключена, последним сечением служит край стержня. При длине острия 30% и основании 40% промежуточное сечение окажется на 28% длины луча.
-- **Ширина** задаёт вид сверху относительно «Ширины луча». **Высота** задаёт толщину по Z относительно «Основных лучей». У каждого параметра три множителя. Между соседними сечениями размеры меняются линейно. Вы можете независимо сужать, расширять или утолщать луч. Наклон высоты действует и на сердцевину с учётом её собственной толщины.
-- **Ширина конца ветви** меняет ширину вдоль каждой боковой ветви серии A. Значение 0,5 делает конец вдвое уже. У серии B при изменении сечения заменяется центральный стержень и сохраняются округлые боковые ветви.
-
-Например, для широкой толстой середины, узкого основания и расширения перед остриём используйте [C04 «Грани»](examples/profiles/C04.json). Включите пирамиду, задайте длину 27%, основание 52% и следующие множители.
-
-| Параметр | У центра | У основания | У края |
-| --- | ---: | ---: | ---: |
-| Ширина | 2,35 | 0,59 | 1,57 |
-| Высота | 2,80 | 0,53 | 1,22 |
-
-В местах пересечения деталей сечение зависит и от соседних элементов. Чтобы увидеть чистый профиль, временно уберите кольца и боковые ветви, выставьте «Сердцевину» и «Отступ стержня» в ноль и выберите прямоугольный переход.
-
-## Лёд и толщина деталей
-
-Настройки находятся в модификаторе. Для просмотра преломления включите Cycles и режим **Rendered**. Разместите за снежинкой объект или добавьте HDRI в World, чтобы в гранях было видно отражение окружения.
-
-- **Материал льда** управляет оттенком, пропусканием света, шероховатостью, показателем преломления, количеством инея, микрорельефом и размером зерна. Начните с IOR 1,31. Увеличьте шероховатость и иней для матовой поверхности. При замене встроенного материала своим шейдером эти настройки не действуют.
-- **Толщина деталей** задаёт высоту основных лучей, боковых ответвлений, перемычек, середины, наконечников, вставок и ободка отверстия. Значения заданы в долях радиуса. Общий множитель «Толщина по Z» действует на все части. Если элемент отсутствует, его настройка не влияет на результат.
-- **Прямоугольный** профиль оставляет отвесные стенки на стыках. **Скруглённый** использует дугу окружности, **синусоидный** даёт плавную полуволну с горизонтальными касательными на концах. «Длина перехода» задаёт ширину зоны сопряжения от более высокой части к низкой.
-- **Детальность** управляет плотностью сетки в плавных режимах. Для быстрой настройки попробуйте 140–180, для мелкого декора 300–400. Очень тонкие части и узкие отверстия могут исчезнуть при перестроении сетки. Увеличьте детальность или выберите прямоугольный профиль.
-
-Чтобы изменить снежинки из аддона 1.0, 1.1 или 1.2, выделите их в Object Mode и выполните **F3 → Обновить снежинки (Snowflakes)**. Команда сохраняет параметры формы, настройки льда и пользовательский материал, заменяет исходный стандартный материал на лёд и поддерживает отмену. Внесённые вручную изменения самого графа не переносятся.
-
-## Как менять узор
-
-| Раздел | Что можно изменить |
+| Blender file | What to explore |
 | --- | --- |
-| Форма лучей | Включите «Скруглённые лучи» для цельных ветвей с закруглениями. Отключите для декоративных узоров. |
-| Масштаб и лучи | Радиус, от 3 до 24 лучей, их ширина, толщина модели по Z и поворот |
-| Боковые ветви | Число пар, начало и конец ярусов, длина, угол и укорочение |
-| Узор и перемычки | Для декоративных снежинок выберите листья, петли или кристаллы, задайте число колец и их изгиб. |
-| Отверстие в центре | Диаметр выреза в процентах от удвоенного радиуса и ширина ободка в процентах от радиуса |
+| [Snowflakes-E01-E02.blend](examples/pair/Snowflakes-E01-E02.blend) | Two snowflakes in a shared composition and individual close-ups. Press **F12** to render. |
+| [Snowflakes-Relief.blend](examples/Snowflakes-Relief.blend) | Three ways to combine raised ridges, etched lines and procedural ice |
+| [Snowflakes-Profiles.blend](examples/Snowflakes-Profiles.blend) | Four examples of tapered arms, pyramidal tips and varying thickness |
+| [Snowflakes-24.blend](examples/Snowflakes-24.blend) | Nine decorative designs and fifteen designs with rounded branches |
 
-Для отверстия 8 мм при радиусе 50 мм задайте **Диаметр, % = 8**. При нуле исходный узор сохраняется. Если в нём уже есть просвет, увеличьте **Кристаллы и отделка → Сердцевина**. Выступающие кончики могут увеличить общий габарит.
+The [example gallery](examples/README.md) links to the JSON settings for each design. The installer contains only the add-on.
 
-При большом числе лучей и длинных ветвях возможны пересечения. Попробуйте уменьшить длину ветвей или сдвинуть первый ярус от центра. Перед 3D-печатью проверьте соединение деталей и целостность сетки.
+![Twenty-four decorative and rounded snowflakes](examples/gallery.png)
 
-## Примеры
+## Shape the snowflake
 
-Скачайте [архив с 33 примерами](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.3.0/snowflakes-examples-1.3.0.zip) и распакуйте его. В [папке examples](examples/) находятся четыре файла Blender, превью и 33 файла JSON. [Две снежинки](examples/pair/Snowflakes-E01-E02.blend) можно рассмотреть вместе и по отдельности. В [Snowflakes-Relief.blend](examples/Snowflakes-Relief.blend) собраны три варианта рельефа. В [Snowflakes-Profiles.blend](examples/Snowflakes-Profiles.blend) собраны четыре новых профиля. В [Snowflakes-24.blend](examples/Snowflakes-24.blend) оставлены прежние 24 узора. В установочный ZIP они не входят. Откройте сцену, выберите объект и меняйте его настройки в модификаторе. Все сцены можно использовать и без установленного аддона.
+| Modifier section | What it controls |
+| --- | --- |
+| **Arm Shape** | Turn **Rounded Arms** on for rounded branches or off for decorative patterns. |
+| **Scale and Arms** | Set the radius, arm count (3–24), arm width, overall Z thickness and rotation. |
+| **Side Branches** | Adjust the number of branch pairs, their first and last positions, length, angle and taper. |
+| **Pattern Shapes** and **Bridges** | Choose leaves, loops or crystals for decorative designs. Adjust the number and curvature of the connecting rings. |
+| **Center Hole** | Set the hole diameter as a percentage of the full diameter and the rim width as a percentage of the radius. |
 
-## Исходники и сборка
+For an **8 mm hole** in a snowflake with a **50 mm radius**, set **Diameter, %** to **8**. A value of zero leaves the original pattern intact. If the design already has a gap in the middle, increase **Core** under **Crystals and Trim**. Tips may extend beyond the nominal radius.
 
-- [extension/__init__.py](extension/__init__.py) регистрирует команду и добавляет локальную копию графа в документ.
-- [extension/nodes.blend](extension/nodes.blend) содержит исходный граф Geometry Nodes и геометрию профилей. Для редактирования выберите **File → Append → nodes.blend → NodeTree → Snowflakes • Generator**, назначьте группу модификатору и откройте редактор Geometry Nodes.
-- [extension/blender_manifest.toml](extension/blender_manifest.toml) задаёт версию и совместимость.
-- [tools/test.py](tools/test.py) проверяет создание объектов, 24 базовых набора параметров, сквозной вырез и совпадение с отдельной сценой.
-- [tools/test_profiles.py](tools/test_profiles.py) измеряет ширину и высоту на двух участках и на острие, проверяет связность и замкнутость сетки, а также неизменность вершин и граней при отключении процедурного рисунка.
+Long branches can overlap when there are many arms. Shorten the branches or move the first pair away from the center. Before 3D printing, check that all parts are connected and the mesh is watertight.
 
-Из корня репозитория запустите `python tools/build.py` с Python 3.11 или новее. Если Blender отсутствует в PATH, передайте путь к нему через `--blender`. Скрипт проверяет, что в ZIP попадают только четыре файла аддона.
+## Taper the arms and sharpen the tips
 
-Для сборки и проверки напрямую через Blender выполните следующие команды.
+Open **Tip and Linear Profile**. Pyramidal tips are off by default and all size multipliers start at 1.
+
+- **Pyramid** replaces the decorative tip with a four-sided pyramid. Width and thickness taper to zero at the apex. **Tip Length, %** sets the tip length from 2% to 100% of the arm. At 100%, the whole arm is a pyramid and only the center dimensions apply.
+- **Middle Section, %** positions the middle cross-section along the part of the arm before the pyramid. With a 30% tip and a setting of 40%, the middle section lies 28% of the way along the full arm. With the pyramid off, the setting applies to the whole shaft.
+- Width scales the base arm width set by **Arm Width**. Height scales the Z thickness set by **Main Arms**. Width and height change linearly and independently between three cross-sections. The height profile also affects the core, which has its own thickness setting.
+- **Branch Tip Width** scales the ends of the side branches in series A. A value of 0.5 halves their width at the tip. In series B, changing the arm profile reshapes the shaft while keeping the rounded side branches.
+
+To reproduce [C04 · Facets](examples/profiles/C04.json), enable the pyramid, set the tip length to **27%** and the middle section to **52%**. These multipliers give the snowflake a thick center, a narrow waist and a wider section just before the point.
+
+| Multiplier | Center | Middle | Outer edge |
+| --- | ---: | ---: | ---: |
+| Width | 2.35 | 0.59 | 1.57 |
+| Height | 2.80 | 0.53 | 1.22 |
+
+Where parts meet, adjacent geometry can affect the visible profile. To inspect the arm alone, remove rings and side branches, set **Core** and **Shaft Offset** to zero, and select the rectangular transition.
+
+## Set thickness and transitions
+
+Under **Part Thickness**, adjust the main arms, side branches, bridges, core, tips, inserts, central flower and hole rim. Thickness values are fractions of the radius. **Z Thickness** scales the entire model along Z. A control affects only parts present in the current design.
+
+| Transition | Shape |
+| --- | --- |
+| **Rectangular** | Vertical steps between parts |
+| **Rounded** | A circular arc between adjacent heights |
+| **Sinusoidal** | A smooth half-wave with horizontal tangents at both ends |
+
+**Transition Length** sets the width of the transition. In smooth modes, **Detail** controls mesh density. Try 140–180 while editing and 300–400 for fine details. If thin branches or small holes disappear during remeshing, increase the detail level or switch to the rectangular profile.
+
+## Add crystal relief
+
+The controls under **Crystal Relief** change the mesh, so raised details survive a geometry export. They start at zero on older designs.
+
+- **Ridge Height** raises a ridge along both faces of each arm. At 0.5, the shaft is 1.5 times as thick along its centerline. The outermost surface determines the visible height at intersections.
+- **Plate Length** sets how far each faceted plate extends from the center. Zero disables the plates. Adjust their width and thickness independently.
+- **Diamond Arm Length** adds a slender arm with a diamond-shaped tip between each pair of main arms. Set its length as a fraction of the radius. **Inserts and Flower** controls its thickness.
+
+For a six-armed design, try a ridge height of 0.4, plate length of 0.44, plate width of 0.24, plate thickness of 0.11 and diamond arm length of 0.74.
+
+## Set up ice and surface detail
+
+Use **Cycles** in **Rendered** view. Place an object behind the snowflake or add an HDRI to the World so the facets have something to reflect and refract.
+
+**Ice Material** controls tint, transmission, roughness, index of refraction, frost, surface texture and grain size. Start with an IOR of 1.31. Increase roughness and frost for a matte finish. The ice and pattern controls require the built-in **Ice • Snowflakes** material.
+
+**Crystal Pattern** creates fine surface details in the shader. The pattern uses local coordinates before rotation and scaling, follows the arm count and needs no UV map or external textures. Try [D01 · Polar Night](examples/relief/D01.json) to see the shader and mesh relief together.
+
+- Use **Longitudinal Lines** to trace the ridges, **Angular Lines** to outline the plates and diamonds, and **Tip Facets** to add angular markings near the tips.
+- **Growth Bands** and **Band Frequency** set the intensity and frequency of the growth bands across the outer branches. Try 0.3 and 16. Procedural noise breaks up the spacing.
+- **Pattern Depth** controls bump strength. **Line Whiteness** adds frost to the lines. **Line Glow** lights up the veins and center. Set whiteness and glow to zero to see the pattern in reflections alone.
+- In the Shader Editor, open **Ice • Growth Lines** to edit the procedural masks. **Ice Bump** controls the grain across the entire surface.
+
+Fine shader details are invisible in Solid view and do not appear in STL exports.
+
+## Upgrade existing snowflakes
+
+For objects made with versions 1.0–1.3, select them in Object Mode and use **Object → Upgrade Snowflakes**. The command keeps shape settings, ice settings and custom materials. It replaces the original default material with ice. You can undo the upgrade. Manual edits to the old node graph do not carry over.
+
+## Source, build and tests
+
+- [extension/__init__.py](extension/__init__.py) registers the operators and appends a local copy of the node graph to the Blender file.
+- [extension/i18n.py](extension/i18n.py) contains the English and Russian labels and tooltips.
+- [extension/nodes.blend](extension/nodes.blend) contains the Geometry Nodes source and profile meshes. To edit the graph, choose **File → Append → nodes.blend → NodeTree → Snowflakes • Generator**, assign the group to a modifier and open the Geometry Nodes editor.
+- [extension/blender_manifest.toml](extension/blender_manifest.toml) defines the extension version and Blender compatibility.
+
+Run `python tools/build.py` from the repository root with Python 3.11 or later. If Blender is outside your PATH, pass its executable path with `--blender`. The script checks that the ZIP contains exactly the five add-on files.
+
+To build and validate directly with Blender, run these commands from the repository root.
 
 ```sh
 blender -b --factory-startup --command extension build --source-dir extension --output-dir .
-blender -b --factory-startup --command extension validate procedural_snowflakes-1.3.0.zip
+blender -b --factory-startup --command extension validate procedural_snowflakes-1.4.0.zip
 ```
 
-После установки в локальный репозиторий Blender `user_default` запустите проверку в отдельном процессе.
+After installing the extension in Blender’s local `user_default` repository, run each test in a separate process.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P tools/test.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_profiles.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_languages.py
 ```
 
-## Лицензия
+[tools/test.py](tools/test.py) checks object creation, the 24 base designs, center holes and the example scene. [tools/test_profiles.py](tools/test_profiles.py) checks the linear profiles, tips, relief, mesh connectivity and the nine additional examples. It also verifies that toggling the shader pattern leaves the mesh unchanged. [tools/test_languages.py](tools/test_languages.py) checks language changes, saved settings and scene loading.
 
-[GNU GPL версии 3 или более поздней](LICENSE).
+## License
+
+[GNU General Public License v3.0 or later](LICENSE).

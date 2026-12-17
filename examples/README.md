@@ -1,52 +1,56 @@
-# Примеры снежинок
+# Snowflake examples
 
-## Две снежинки
+**English** · [Russian](README.ru.md) · [Add-on guide](https://github.com/MariaWinged/blender-snowflakes#readme)
 
-Откройте [Snowflakes-E01-E02.blend](pair/Snowflakes-E01-E02.blend) и переключайте сцены в правом верхнем углу. Общий кадр и крупные планы используют одни и те же объекты. Нажмите F12 для рендера в Cycles. Модели работают без установленного расширения, все материалы и фон процедурные.
+[Download all 33 examples](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/snowflakes-examples-1.4.0.zip) and extract the archive. Open any of the four `.blend` files in Blender 5.3 or later. Each includes its own editable Geometry Nodes graph and works without the add-on.
 
-- [E01 · Ледяной цветок](pair/E01.json) — шесть широких пластин с двойными остриями и промежуточные лучи с ромбами.
-- [E02 · Звёздное кружево](pair/E02.json) — четыре кольца, ажурные вставки и разветвлённые лучи.
+Select a snowflake and open **Modifiers** to change the design. Press **Shift+D** to experiment on a copy. To bring a snowflake into another file, choose **File → Append**, open the example file, choose **Object** and select the snowflake. Blender copies the node graph with the object.
 
-JSON содержит значения модификатора. Положение, размер в кадре и наклон объектов сохранены в сцене.
+The JSON files record the modifier settings. Their keys match the English labels, regardless of the interface language you choose. Fields omitted from a preset keep their default values. The add-on does not load these files during installation or startup.
 
-## Рельеф кристалла
+## Two snowflakes in one composition
 
-[Snowflakes-Relief.blend](Snowflakes-Relief.blend) содержит три редактируемых объекта с общим графом и независимыми параметрами. Для сравнения материала включите Cycles, добавьте окружение и переключитесь в Rendered. Пропущенные параметры используют значения по умолчанию версии 1.3.
+Open [Snowflakes-E01-E02.blend](pair/Snowflakes-E01-E02.blend). Use the scene selector at the top right to switch between the wide shot and the two close-ups. The same objects appear in both views, so edits carry over. Press **F12** to render in Cycles. The materials and background are procedural.
 
-| Параметры | Особенности |
+- [E01 · Ice Flower](pair/E01.json) has six broad plates with forked tips and slender, diamond-tipped arms in between.
+- [E02 · Star Lace](pair/E02.json) combines four rings, openwork inserts and branching arms.
+
+The Blender file stores the position, scale and tilt of each object.
+
+## Crystal relief
+
+[Snowflakes-Relief.blend](Snowflakes-Relief.blend) contains three objects that share a node graph and have independent settings. To compare the materials, select Cycles, add an environment and switch to Rendered view.
+
+| Settings | Details to look for |
 | --- | --- |
-| [D01 · Полярная ночь](relief/D01.json) | Голубые прожилки, свечение и поперечные полосы на ветвях |
-| [D02 · Грани крупно](relief/D02.json) | Высокие рёбра, более глубокий рисунок, без свечения |
-| [D03 · Зимний лес](relief/D03.json) | Прозрачный лёд и мелкие штрихи для естественного света |
+| [D01 · Polar Night](relief/D01.json) | Glowing blue veins and bands across the branches |
+| [D02 · Facets Up Close](relief/D02.json) | Tall ridges and a deeper surface pattern with the glow turned off |
+| [D03 · Winter Forest](relief/D03.json) | Clear ice with fine growth lines for natural lighting |
 
-![Пример D01 на синем фоне](previews/D01.png)
+![Polar Night on a dark blue background](previews/D01.png)
 
-## Пирамиды и переменная ширина
+## Pyramidal tips and variable width
 
-Откройте [Snowflakes-Profiles.blend](Snowflakes-Profiles.blend) в Blender 5.3 или новее. Все четыре снежинки редактируются в разделе модификатора «Острие и линейный профиль». Аддон для этого не требуется. Параметры каждого примера лежат в [profiles](profiles/). Пропущенные поля используют значения по умолчанию из версии 1.2.
+Open [Snowflakes-Profiles.blend](Snowflakes-Profiles.blend). Select any of the four snowflakes and adjust **Tip and Linear Profile** in the modifier.
 
-| Пример | Что показывает |
+| Settings | Details to look for |
 | --- | --- |
-| [C01 · Северное сияние](profiles/C01.json) | Короткое остриё, тонкие концы ветвей и перемычки |
-| [C02 · Ледяные иглы](profiles/C02.json) | Пирамида на 100% длины луча |
-| [C03 · Хрустальные стрелы](profiles/C03.json) | Остриё со скруглёнными ветвями, синусоидные переходы и отверстие |
-| [C04 · Грани](profiles/C04.json) | Широкая высокая середина, сужение у основания и расширение перед остриём |
+| [C01 · Northern Lights](profiles/C01.json) | Short tips, tapered side branches and connecting bridges |
+| [C02 · Ice Needles](profiles/C02.json) | A pyramid extending the full length of each arm |
+| [C03 · Crystal Arrows](profiles/C03.json) | Sharp tips, rounded branches, sinusoidal transitions and a center hole |
+| [C04 · Facets](profiles/C04.json) | A wide, thick center that narrows and then flares out before each tip |
 
-## Декоративные и скруглённые лучи
+## Decorative and rounded arms
 
-[Открыть файл Snowflakes-24.blend](Snowflakes-24.blend)
+[Snowflakes-24.blend](Snowflakes-24.blend) contains 24 objects with a shared Geometry Nodes graph. Series A has decorative patterns and series B has rounded arms. A05 includes a center hole with a diameter of 8% of the nominal snowflake diameter.
 
-Сцена версии 1.3.0 содержит 24 объекта с общим редактируемым графом Geometry Nodes. В коллекции А собраны декоративные узоры, в коллекции Б — снежинки со скруглёнными лучами. На A05 включён вырез диаметром 8%.
-
-Откройте `Snowflakes-24.blend`, выберите снежинку и нажмите **Shift+D**, чтобы работать с копией. Для переноса в другой документ используйте **File → Append → Snowflakes-24.blend → Object**. Граф перенесётся вместе с объектом.
-
-Файлы в [presets](presets/) содержат значения полей модификатора для сравнения и воспроизведения примеров. Аддон не загружает их при установке или запуске. Нажмите на изображение, чтобы посмотреть параметры.
+Click a thumbnail to open its [JSON settings](presets/).
 
 |  |  |  |  |
 | :--: | :--: | :--: | :--: |
-| [![Мороз](previews/A01.png)](presets/A01.json)<br>A01 · Мороз | [![Цветок](previews/A02.png)](presets/A02.json)<br>A02 · Цветок | [![Корона](previews/A03.png)](presets/A03.json)<br>A03 · Корона | [![Кружево](previews/A04.png)](presets/A04.json)<br>A04 · Кружево |
-| [![Ромбы](previews/A05.png)](presets/A05.json)<br>A05 · Ромбы | [![Северная звезда](previews/A06.png)](presets/A06.json)<br>A06 · Северная звезда | [![Перо](previews/A07.png)](presets/A07.json)<br>A07 · Перо | [![Хвоя](previews/A08.png)](presets/A08.json)<br>A08 · Хвоя |
-| [![Листья](previews/A09.png)](presets/A09.json)<br>A09 · Листья | [![Первый снег](previews/B01.png)](presets/B01.json)<br>B01 · Первый снег | [![Звёздочка](previews/B02.png)](presets/B02.json)<br>B02 · Звёздочка | [![Стрела](previews/B03.png)](presets/B03.json)<br>B03 · Стрела |
-| [![Сугроб](previews/B04.png)](presets/B04.json)<br>B04 · Сугроб | [![Солнце](previews/B05.png)](presets/B05.json)<br>B05 · Солнце | [![Иголочки](previews/B06.png)](presets/B06.json)<br>B06 · Иголочки | [![Полярная](previews/B07.png)](presets/B07.json)<br>B07 · Полярная |
-| [![Лапки](previews/B08.png)](presets/B08.json)<br>B08 · Лапки | [![Ростки](previews/B09.png)](presets/B09.json)<br>B09 · Ростки | [![Метель](previews/B10.png)](presets/B10.json)<br>B10 · Метель | [![Трилистник](previews/B11.png)](presets/B11.json)<br>B11 · Трилистник |
-| [![Лучики](previews/B12.png)](presets/B12.json)<br>B12 · Лучики | [![Вьюга](previews/B13.png)](presets/B13.json)<br>B13 · Вьюга | [![Кристалл](previews/B14.png)](presets/B14.json)<br>B14 · Кристалл | [![Ёлочка](previews/B15.png)](presets/B15.json)<br>B15 · Ёлочка |
+| [![Frost](previews/A01.png)](presets/A01.json)<br>A01 · Frost | [![Flower](previews/A02.png)](presets/A02.json)<br>A02 · Flower | [![Crown](previews/A03.png)](presets/A03.json)<br>A03 · Crown | [![Lace](previews/A04.png)](presets/A04.json)<br>A04 · Lace |
+| [![Diamonds](previews/A05.png)](presets/A05.json)<br>A05 · Diamonds | [![North Star](previews/A06.png)](presets/A06.json)<br>A06 · North Star | [![Feather](previews/A07.png)](presets/A07.json)<br>A07 · Feather | [![Pine Needles](previews/A08.png)](presets/A08.json)<br>A08 · Pine Needles |
+| [![Leaves](previews/A09.png)](presets/A09.json)<br>A09 · Leaves | [![First Snow](previews/B01.png)](presets/B01.json)<br>B01 · First Snow | [![Little Star](previews/B02.png)](presets/B02.json)<br>B02 · Little Star | [![Arrow](previews/B03.png)](presets/B03.json)<br>B03 · Arrow |
+| [![Snowdrift](previews/B04.png)](presets/B04.json)<br>B04 · Snowdrift | [![Sun](previews/B05.png)](presets/B05.json)<br>B05 · Sun | [![Ice Needles](previews/B06.png)](presets/B06.json)<br>B06 · Ice Needles | [![Polar](previews/B07.png)](presets/B07.json)<br>B07 · Polar |
+| [![Paws](previews/B08.png)](presets/B08.json)<br>B08 · Paws | [![Sprouts](previews/B09.png)](presets/B09.json)<br>B09 · Sprouts | [![Snowstorm](previews/B10.png)](presets/B10.json)<br>B10 · Snowstorm | [![Trefoil](previews/B11.png)](presets/B11.json)<br>B11 · Trefoil |
+| [![Sunbeams](previews/B12.png)](presets/B12.json)<br>B12 · Sunbeams | [![Blizzard](previews/B13.png)](presets/B13.json)<br>B13 · Blizzard | [![Crystal](previews/B14.png)](presets/B14.json)<br>B14 · Crystal | [![Fir Tree](previews/B15.png)](presets/B15.json)<br>B15 · Fir Tree |

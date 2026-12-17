@@ -14,6 +14,7 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = "bl_ext.user_default.procedural_snowflakes"
 assert addon_utils.enable(MODULE, default_set=True) is not None
+bpy.context.preferences.addons[MODULE].preferences.language = "EN"
 scene = bpy.context.scene
 scene.cursor.location = (1, 2, 3)
 
@@ -68,15 +69,15 @@ for path in samples:
     mesh = evaluate(first)
     assert len(mesh.polygons) > 0 and first.dimensions.z > 0
     expected[path.stem] = signature(mesh)
-    key = graph.interface.items_tree["Диаметр, %"].identifier
+    key = graph.interface.items_tree["Diameter, %"].identifier
     mod.properties.inputs[key]["value"] = 8.0
     first.update_tag()
     verify_hole(first)
-    assert any(mat and mat.name.startswith("Лёд") for mat in evaluate(first).materials)
+    assert any(mat and mat.name.startswith("Ice") for mat in evaluate(first).materials)
     # The menu IDs live in the Geometry Nodes source. Each smooth profile
     # should preserve the aperture and have a watertight surface.
-    mode = graph.interface.items_tree["Профиль перехода"].identifier
-    detail = graph.interface.items_tree["Детальность"].identifier
+    mode = graph.interface.items_tree["Transition Profile"].identifier
+    detail = graph.interface.items_tree["Detail"].identifier
     mod.properties.inputs[detail]["value"] = 180
     for profile in (3, 4):
         mod.properties.inputs[mode]["value"] = profile

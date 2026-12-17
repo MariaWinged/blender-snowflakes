@@ -12,7 +12,9 @@ from mathutils.bvhtree import BVHTree
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
-assert addon_utils.enable("bl_ext.user_default.procedural_snowflakes", default_set=True)
+MODULE = "bl_ext.user_default.procedural_snowflakes"
+assert addon_utils.enable(MODULE, default_set=True)
+bpy.context.preferences.addons[MODULE].preferences.language = "EN"
 
 
 def apply(obj, values):
@@ -72,35 +74,35 @@ def measure(tree, y, width, height):
 
 arm = create(EXAMPLES / "presets" / "A01.json")
 apply(arm, {
-    "Пар на луче": 0, "Ширина луча": 0.084, "Основные лучи": 0.10, "Толщина по Z": 1.0,
-    "Основание, %": 40.0, "Ширина у центра": 2.0, "Ширина у основания": 0.7,
-    "Ширина у края": 1.2, "Высота у центра": 1.8, "Высота у основания": 0.65,
-    "Высота у края": 1.1,
+    "Pairs per Arm": 0, "Arm Width": 0.084, "Main Arms": 0.10, "Z Thickness": 1.0,
+    "Middle Section, %": 40.0, "Width at Center": 2.0, "Width at Middle": 0.7,
+    "Width at Edge": 1.2, "Height at Center": 1.8, "Height at Middle": 0.65,
+    "Height at Edge": 1.1,
 })
 tree = check(arm)
 measure(tree, 0.2, 0.084 * 1.35, 0.10 * 1.225)
 measure(tree, 0.7, 0.084 * 0.95, 0.10 * 0.875)
-apply(arm, {"Пирамида": True, "Длина острия, %": 30.0})
+apply(arm, {"Pyramid": True, "Tip Length, %": 30.0})
 tree = check(arm)
 measure(tree, 0.14, 0.084 * 1.35, 0.10 * 1.225)
 measure(tree, 0.49, 0.084 * 0.95, 0.10 * 0.875)
 measure(tree, 0.85, 0.084 * 0.60, 0.10 * 0.55)
 measure(tree, 0.99, 0.084 * 1.2 / 30, 0.10 * 1.1 / 30)
-apply(arm, {"Длина острия, %": 100.0})
+apply(arm, {"Tip Length, %": 100.0})
 measure(check(arm), 0.5, 0.084, 0.09)
 bpy.data.objects.remove(arm, do_unlink=True)
 
 for path in sorted((EXAMPLES / "presets").glob("*.json")):
     obj = create(path)
     apply(obj, {
-        "Пирамида": True, "Ширина у центра": 1.6, "Ширина у основания": 0.85,
-        "Высота у центра": 2.0, "Высота у основания": 0.6,
+        "Pyramid": True, "Width at Center": 1.6, "Width at Middle": 0.85,
+        "Height at Center": 2.0, "Height at Middle": 0.6,
     })
     check(obj)
-    apply(obj, {"Длина острия, %": 100.0})
+    apply(obj, {"Tip Length, %": 100.0})
     check(obj)
     assert obj.dimensions.z < 0.3, (obj.name, obj.dimensions.z)
-    apply(obj, {"Пирамида": False})
+    apply(obj, {"Pyramid": False})
     check(obj)
     bpy.data.objects.remove(obj, do_unlink=True)
 
@@ -133,26 +135,26 @@ for path in samples:
     mesh = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
     assert "sf_crystal_pos" in mesh.attributes
     assert "sf_crystal_depth" in mesh.attributes
-    assert any(n.type == "GROUP" and n.node_tree.name.startswith("Лёд • линии роста")
+    assert any(n.type == "GROUP" and n.node_tree.name.startswith("Ice • Growth Lines")
                for n in mesh.materials[0].node_tree.nodes)
-    apply(obj, {"Продольные линии": 0.0, "Угловые линии": 0.0, "Грани у вершины": 0.0,
-                "Штрихи роста": 0.0, "Свечение линий": 0.0, "Глубина рисунка": 0.0})
+    apply(obj, {"Longitudinal Lines": 0.0, "Angular Lines": 0.0, "Tip Facets": 0.0,
+                "Growth Bands": 0.0, "Line Glow": 0.0, "Pattern Depth": 0.0})
     assert geometry_snapshot(obj) == (vertices, polygons)
-    apply(obj, {"Высота гребня": 0.0, "Длина пластины": 0.0, "Луч с ромбом": 0.0})
+    apply(obj, {"Ridge Height": 0.0, "Plate Length": 0.0, "Diamond Arm Length": 0.0})
     assert geometry_snapshot(obj) != (vertices, polygons)
     bpy.data.objects.remove(obj, do_unlink=True)
 
 for path in sorted((EXAMPLES / "presets").glob("*.json")):
     obj = create(path)
-    apply(obj, {"Высота гребня": 0.7})
+    apply(obj, {"Ridge Height": 0.7})
     check(obj)
-    apply(obj, {"Пирамида": True, "Длина пластины": 0.42, "Луч с ромбом": 0.74, "Диаметр, %": 8.0})
+    apply(obj, {"Pyramid": True, "Plate Length": 0.42, "Diamond Arm Length": 0.74, "Diameter, %": 8.0})
     check(obj, aperture=True)
     bpy.data.objects.remove(obj, do_unlink=True)
 
 obj = create(samples[0])
 for mode in (2, 3, 4):
-    apply(obj, {"Профиль перехода": mode, "Диаметр, %": 8.0})
+    apply(obj, {"Transition Profile": mode, "Diameter, %": 8.0})
     check(obj, aperture=True)
 bpy.ops.wm.open_mainfile(filepath=str(EXAMPLES / "Snowflakes-Relief.blend"), use_scripts=False)
 assert len(bpy.context.scene.objects) == 3
