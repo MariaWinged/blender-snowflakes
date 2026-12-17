@@ -10,7 +10,12 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "extension"
-FILES = {"__init__.py", "i18n.py", "nodes.blend", "blender_manifest.toml", "LICENSE"}
+FILES = {"__init__.py", "i18n.py", "presets.py", "nodes.blend", "blender_manifest.toml", "LICENSE"}
+
+
+FILES.update(f"icons/{name}.png" for name in (
+    "star", "lace", "fir", "coral", "chrysanthemum", "compass", "feather", "frost", "crown",
+))
 
 
 def main():

@@ -10,19 +10,31 @@
 
 ## Установка
 
-Потребуется Blender 5.3 или новее. Версия 1.4.0 проверена в Blender 5.3.1 под Windows.
+Потребуется Blender 5.3 или новее. Версия 1.5.0 проверена в Blender 5.3.1 под Windows.
 
-1. Скачайте [procedural_snowflakes-1.4.0.zip](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/procedural_snowflakes-1.4.0.zip) и оставьте архив упакованным.
+1. Скачайте [procedural_snowflakes-1.5.0.zip](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.5.0/procedural_snowflakes-1.5.0.zip) и оставьте архив упакованным.
 2. В Blender откройте **Edit → Preferences → Add-ons**. В меню справа вверху выберите **Install from Disk…** и укажите ZIP.
 3. Убедитесь, что **Snowflakes** включён.
 4. В режиме **Object Mode** нажмите **Shift+A → Mesh → Снежинка** или **Snowflake**. Команду также можно найти через **F3** по слову `Snowflake`.
 5. Выберите созданный объект и откройте вкладку модификаторов с гаечным ключом.
 
+## Встроенные пресеты
+
+В объектном режиме откройте **Shift+A → Mesh → Пресеты снежинок**. Выбранная снежинка появится в позиции 3D-курсора. В аддон входят девять пресетов со своими настройками формы, толщины и льда. Команда **Снежинка** по-прежнему создаёт исходную модель.
+
+![Звезда, Кружево, Ель, Коралл, Хризантема, Компас, Перо, Иней и Корона в Cycles](examples/previews/presets.png)
+
+- **Сравнить варианты.** Сразу после добавления нажмите **F9** и щёлкните по миниатюре, чтобы открыть галерею.
+- **Сменить пресет.** Выберите снежинку и откройте **Объект → Сменить пресет снежинки**. Изменится только активная снежинка. Пресет заменит параметры формы и льда, включая ручные правки. Имя объекта, радиус, положение, поворот, масштаб и назначенный материал сохранятся. Для отмены нажмите **Ctrl+Z**.
+- **Настроить форму.** В модификаторе можно уменьшить число лучей у «Хризантемы», расширить отверстие у «Компаса» или добавить инея «Кораллу». Для просмотра льда включите режим **Rendered** в Cycles.
+
+Снежинки версии 1.4 уже поддерживают пресеты. Для более ранних версий сначала выполните **Объект → Обновить снежинки**.
+
 ## Язык интерфейса
 
 В **Edit → Preferences → Add-ons** раскройте **Snowflakes** и найдите поле **Language** или **Язык**. Выберите **Русский**, **English** или **Auto**. В режиме Auto аддон следует языку интерфейса Blender. Для остальных языков используется английский.
 
-Язык можно менять для меню аддона, полей модификатора, подсказок и типов переходов. Значения параметров и материал сохраняются. Примеры поставляются с английскими подписями. Чтобы переключить их на русский, включите аддон версии 1.4. Имена ключей JSON остаются английскими.
+Язык можно менять для меню аддона, полей модификатора, подсказок и типов переходов. Значения параметров и материал сохраняются. Примеры поставляются с английскими подписями. Чтобы переключить их на русский, включите аддон версии 1.4 или новее. Имена ключей JSON остаются английскими.
 
 ## Рельеф и рисунок льда
 
@@ -89,24 +101,25 @@
 
 ## Примеры
 
-Скачайте [архив с 33 примерами](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/snowflakes-examples-1.4.0.zip) и распакуйте его. В [папке examples](examples/README.ru.md) находятся четыре файла Blender, превью и 33 файла JSON. [Две снежинки](examples/pair/Snowflakes-E01-E02.blend) можно рассмотреть вместе и по отдельности. В [Snowflakes-Relief.blend](examples/Snowflakes-Relief.blend) собраны три варианта рельефа. В [Snowflakes-Profiles.blend](examples/Snowflakes-Profiles.blend) собраны четыре новых профиля. В [Snowflakes-24.blend](examples/Snowflakes-24.blend) оставлены прежние 24 узора. В установочный ZIP они не входят. Откройте сцену, выберите объект и меняйте его настройки в модификаторе. Все сцены можно использовать и без установленного аддона.
+Скачайте [архив с 33 примерами](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.5.0/snowflakes-examples-1.5.0.zip) и распакуйте его. В [папке examples](examples/README.ru.md) находятся четыре файла Blender, превью и 33 файла JSON. [Две снежинки](examples/pair/Snowflakes-E01-E02.blend) можно рассмотреть вместе и по отдельности. В [Snowflakes-Relief.blend](examples/Snowflakes-Relief.blend) собраны три варианта рельефа. В [Snowflakes-Profiles.blend](examples/Snowflakes-Profiles.blend) собраны четыре новых профиля. В [Snowflakes-24.blend](examples/Snowflakes-24.blend) оставлены прежние 24 узора. В установочный ZIP они не входят. Откройте сцену, выберите объект и меняйте его настройки в модификаторе. Все сцены можно использовать и без установленного аддона.
 
 ## Исходники и сборка
 
 - [extension/__init__.py](extension/__init__.py) регистрирует команду и добавляет локальную копию графа в документ.
+- [extension/presets.py](extension/presets.py) содержит девять пресетов, их названия на двух языках и список изменяемых параметров.
 - [extension/i18n.py](extension/i18n.py) содержит английские и русские подписи и подсказки.
 - [extension/nodes.blend](extension/nodes.blend) содержит исходный граф Geometry Nodes и геометрию профилей. Для редактирования выберите **File → Append → nodes.blend → NodeTree → Snowflakes • Generator**, назначьте группу модификатору и откройте редактор Geometry Nodes.
 - [extension/blender_manifest.toml](extension/blender_manifest.toml) задаёт версию и совместимость.
 - [tools/test.py](tools/test.py) проверяет создание объектов, 24 базовых набора параметров, сквозной вырез и совпадение с отдельной сценой.
 - [tools/test_profiles.py](tools/test_profiles.py) измеряет ширину и высоту на двух участках и на острие, проверяет связность и замкнутость сетки, а также неизменность вершин и граней при отключении процедурного рисунка.
 
-Из корня репозитория запустите `python tools/build.py` с Python 3.11 или новее. Если Blender отсутствует в PATH, передайте путь к нему через `--blender`. Скрипт проверяет, что в ZIP попадают только пять файлов аддона.
+Из корня репозитория запустите `python tools/build.py` с Python 3.11 или новее. Если Blender отсутствует в PATH, передайте путь к нему через `--blender`. Скрипт проверяет состав установочного архива, включая девять миниатюр пресетов.
 
 Для сборки и проверки напрямую через Blender выполните следующие команды.
 
 ```sh
 blender -b --factory-startup --command extension build --source-dir extension --output-dir .
-blender -b --factory-startup --command extension validate procedural_snowflakes-1.4.0.zip
+blender -b --factory-startup --command extension validate procedural_snowflakes-1.5.0.zip
 ```
 
 После установки в локальный репозиторий Blender `user_default` запустите проверку в отдельном процессе.
@@ -115,6 +128,7 @@ blender -b --factory-startup --command extension validate procedural_snowflakes-
 blender -b --factory-startup --python-exit-code 1 -P tools/test.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_profiles.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_languages.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_presets.py
 ```
 
 ## Лицензия

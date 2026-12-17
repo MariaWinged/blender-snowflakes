@@ -4,8 +4,10 @@
 from pathlib import Path
 
 import bpy
+import bpy.utils.previews
 
 from .i18n import translate_graph
+from .presets import PRESETS, apply_preset
 
 
 LIBRARY = Path(__file__).with_name("nodes.blend")
@@ -118,13 +120,119 @@ def generator():
     return group
 
 
+# Keep a reference to both enum lists for the lifetime of the RNA properties.
+_preview_icons = None
+_preset_items = {}
+
+
+def load_previews():
+    global _preview_icons
+    if not bpy.app.background:
+        _preview_icons = bpy.utils.previews.new()
+        folder = Path(__file__).with_name("icons")
+        for key in PRESETS:
+            _preview_icons.load(key, str(folder / (key.lower() + ".png")), "IMAGE")
+
+    for lang, default in (("EN", "Default"), ("RU", "По умолчанию")):
+        items = [("DEFAULT", default, "", "GEOMETRY_NODES", 0)]
+        for number, (key, (english, russian, _)) in enumerate(PRESETS.items(), 1):
+            title = russian if lang == "RU" else english
+            icon = _preview_icons[key].icon_id if _preview_icons else 0
+            items.append((key, title, title, icon, number))
+        _preset_items[lang] = items
+
+
+def unload_previews():
+    global _preview_icons
+    _preset_items.clear()
+    if _preview_icons is not None:
+        bpy.utils.previews.remove(_preview_icons)
+        _preview_icons = None
+
+
+def preset_items(self, context):
+    return _preset_items[language(context)]
+
+
+def preset_property():
+    return bpy.props.EnumProperty(name="Preset", items=preset_items, options={"SKIP_SAVE"})
+
+
+def draw_preset(self, context):
+    layout = self.layout
+    layout.prop(self, "preset", text=ui("Preset", "Пресет", context), translate=False)
+    if _preview_icons:
+        row = layout.row()
+        row.alignment = "CENTER"
+        row.template_icon_view(self, "preset", show_labels=True, scale=4.5, scale_popup=6.0)
+
+
+def snowflake_modifier(obj):
+    if obj and obj.is_editable:
+        for modifier in obj.modifiers:
+            if (modifier.type == "NODES" and modifier.node_group
+                    and modifier.node_group.get("snowflakes_library") == LIBRARY_ID):
+                return modifier
+    return None
+
+
+class OBJECT_OT_change_snowflake_preset(bpy.types.Operator):
+    bl_idname = "object.change_snowflake_preset"
+    bl_label = "Change Snowflake Preset"
+    bl_options = {"REGISTER", "UNDO"}
+
+    preset: preset_property()
+    draw = draw_preset
+
+    @classmethod
+    def description(cls, context, properties):
+        return ui("Replace shape and ice settings on the active snowflake, keeping its radius and material",
+                  "Изменить форму и лёд активной снежинки, сохранив радиус и назначенный материал",
+                  context)
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode == "OBJECT" and snowflake_modifier(context.active_object) is not None
+
+    def invoke(self, context, event):
+        if not self.properties.is_property_set("preset"):
+            return context.window_manager.invoke_props_dialog(
+                self, title=ui("Change Snowflake Preset", "Сменить пресет снежинки", context))
+        return self.execute(context)
+
+    def execute(self, context):
+        apply_preset(snowflake_modifier(context.active_object), self.preset)
+        return {"FINISHED"}
+
+
+def draw_presets(layout, context, operator):
+    for key, title, _, icon, _ in _preset_items[language(context)][1:]:
+        layout.operator(operator, text=title, translate=False, icon_value=icon).preset = key
+
+
+class VIEW3D_MT_add_snowflake_preset(bpy.types.Menu):
+    bl_label = "Snowflake Presets"
+
+    def draw(self, context):
+        draw_presets(self.layout, context, MESH_OT_add_procedural_snowflake.bl_idname)
+
+
+class VIEW3D_MT_change_snowflake_preset(bpy.types.Menu):
+    bl_label = "Change Snowflake Preset"
+
+    def draw(self, context):
+        draw_presets(self.layout, context, OBJECT_OT_change_snowflake_preset.bl_idname)
+
+
 class MESH_OT_add_procedural_snowflake(bpy.types.Operator):
     """Add an editable snowflake at the 3D cursor"""
 
     bl_idname = "mesh.add_procedural_snowflake"
     bl_label = "Snowflake"
-
     bl_options = {"REGISTER", "UNDO"}
+
+    preset: preset_property()
+    draw = draw_preset
 
     @classmethod
     def description(cls, context, properties):
@@ -143,6 +251,9 @@ class MESH_OT_add_procedural_snowflake(bpy.types.Operator):
             return {"CANCELLED"}
 
         name = ui("Snowflake", "Снежинка", context)
+        if self.preset != "DEFAULT":
+            english, russian, _ = PRESETS[self.preset]
+            name += " • " + ui(english, russian, context)
         mesh = bpy.data.meshes.new(name)
         obj = bpy.data.objects.new(name, mesh)
         try:
@@ -150,8 +261,10 @@ class MESH_OT_add_procedural_snowflake(bpy.types.Operator):
             obj.location = context.scene.cursor.location
             modifier = obj.modifiers.new(name, "NODES")
             modifier.node_group = group
+            if self.preset != "DEFAULT":
+                apply_preset(modifier, self.preset)
             obj.update_tag()
-        except RuntimeError as error:
+        except (RuntimeError, ValueError, TypeError, KeyError) as error:
             bpy.data.objects.remove(obj, do_unlink=True)
             if mesh.users == 0:
                 bpy.data.meshes.remove(mesh)
@@ -242,12 +355,23 @@ class OBJECT_OT_upgrade_snowflake(bpy.types.Operator):
 
 def draw_add_menu(self, context):
     self.layout.operator(
-        MESH_OT_add_procedural_snowflake.bl_idname, icon="MOD_NODES",
+        MESH_OT_add_procedural_snowflake.bl_idname, icon="GEOMETRY_NODES",
         text=ui("Snowflake", "Снежинка", context), translate=False,
+    ).preset = "DEFAULT"
+    self.layout.menu(
+        "VIEW3D_MT_add_snowflake_preset",
+        text=ui("Snowflake Presets", "Пресеты снежинок", context), translate=False,
+        icon="PRESET",
     )
 
 
-def draw_upgrade(self, context):
+def draw_object_menu(self, context):
+    if OBJECT_OT_change_snowflake_preset.poll(context):
+        self.layout.menu(
+            "VIEW3D_MT_change_snowflake_preset",
+            text=ui("Change Snowflake Preset", "Сменить пресет снежинки", context),
+            translate=False, icon="PRESET",
+        )
     if OBJECT_OT_upgrade_snowflake.poll(context):
         self.layout.operator(
             OBJECT_OT_upgrade_snowflake.bl_idname,
@@ -255,12 +379,22 @@ def draw_upgrade(self, context):
         )
 
 
+CLASSES = (
+    SnowflakesPreferences,
+    MESH_OT_add_procedural_snowflake,
+    OBJECT_OT_upgrade_snowflake,
+    OBJECT_OT_change_snowflake_preset,
+    VIEW3D_MT_add_snowflake_preset,
+    VIEW3D_MT_change_snowflake_preset,
+)
+
+
 def register():
-    bpy.utils.register_class(SnowflakesPreferences)
-    bpy.utils.register_class(MESH_OT_add_procedural_snowflake)
-    bpy.utils.register_class(OBJECT_OT_upgrade_snowflake)
+    load_previews()
+    for cls in CLASSES:
+        bpy.utils.register_class(cls)
     bpy.types.VIEW3D_MT_mesh_add.append(draw_add_menu)
-    bpy.types.VIEW3D_MT_object.append(draw_upgrade)
+    bpy.types.VIEW3D_MT_object.append(draw_object_menu)
     bpy.app.handlers.load_post.append(on_file_load)
     bpy.app.timers.register(after_register, first_interval=0.0)
 
@@ -270,8 +404,8 @@ def unregister():
         bpy.app.timers.unregister(after_register)
     bpy.msgbus.clear_by_owner(_OWNER)
     bpy.app.handlers.load_post.remove(on_file_load)
-    bpy.types.VIEW3D_MT_object.remove(draw_upgrade)
+    bpy.types.VIEW3D_MT_object.remove(draw_object_menu)
     bpy.types.VIEW3D_MT_mesh_add.remove(draw_add_menu)
-    bpy.utils.unregister_class(OBJECT_OT_upgrade_snowflake)
-    bpy.utils.unregister_class(MESH_OT_add_procedural_snowflake)
-    bpy.utils.unregister_class(SnowflakesPreferences)
+    for cls in reversed(CLASSES):
+        bpy.utils.unregister_class(cls)
+    unload_previews()

@@ -2,7 +2,7 @@
 
 **English** · [Russian](README.ru.md) · [Add-on guide](https://github.com/MariaWinged/blender-snowflakes#readme)
 
-[Download all 33 examples](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/snowflakes-examples-1.4.0.zip) and extract the archive. Open any of the four `.blend` files in Blender 5.3 or later. Each includes its own editable Geometry Nodes graph and works without the add-on.
+[Download all 33 examples](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.5.0/snowflakes-examples-1.5.0.zip) and extract the archive. Open any of the four `.blend` files in Blender 5.3 or later. Each includes its own editable Geometry Nodes graph and works without the add-on.
 
 Select a snowflake and open **Modifiers** to change the design. Press **Shift+D** to experiment on a copy. To bring a snowflake into another file, choose **File → Append**, open the example file, choose **Object** and select the snowflake. Blender copies the node graph with the object.
 

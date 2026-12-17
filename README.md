@@ -4,19 +4,31 @@
 
 Create editable snowflakes with Geometry Nodes. Shape each arm, taper the branches, add raised ridges and cut a hole through the center. Each snowflake has its own settings, including a procedural ice material. The add-on runs offline without extra Python packages.
 
-[Download the add-on](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/procedural_snowflakes-1.4.0.zip) · [Browse 33 examples](examples/) · [All releases](https://github.com/MariaWinged/blender-snowflakes/releases)
+[Download the add-on](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.5.0/procedural_snowflakes-1.5.0.zip) · [Browse 33 examples](examples/) · [All releases](https://github.com/MariaWinged/blender-snowflakes/releases)
 
 ![Polar Night, a six-armed ice crystal with fine growth lines, rendered in Cycles](examples/previews/D01.png)
 
 ## Install and create your first snowflake
 
-**Requires Blender 5.3 or later.** Snowflakes 1.4.0 was tested in Blender 5.3.1 on Windows.
+**Requires Blender 5.3 or later.** Snowflakes 1.5.0 was tested in Blender 5.3.1 on Windows.
 
-1. Download [procedural_snowflakes-1.4.0.zip](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/procedural_snowflakes-1.4.0.zip). Keep the ZIP intact.
+1. Download [procedural_snowflakes-1.5.0.zip](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.5.0/procedural_snowflakes-1.5.0.zip). Keep the ZIP intact.
 2. Open **Edit → Preferences → Add-ons** in Blender. In the top-right menu, choose **Install from Disk…** and select the ZIP.
 3. Make sure **Snowflakes** is enabled. To follow this guide in English, expand the add-on preferences and set **Language** to **English**.
 4. In **Object Mode**, press **Shift+A → Mesh → Snowflake**. You can also press **F3** and search for `Snowflake`. The new object appears at the 3D cursor.
 5. Select the snowflake and open **Modifiers** (the wrench icon) in the Properties editor.
+
+## Choose a preset
+
+In Object Mode, open **Shift+A → Mesh → Snowflake Presets** to add a design at the 3D cursor. All nine presets are built in. Each includes its own shape, thickness profile and ice settings. The standard **Snowflake** command still starts with the original defaults.
+
+![Star, Lace, Fir, Coral, Chrysanthemum, Compass, Feather, Frost and Crown rendered in Cycles](examples/previews/presets.png)
+
+- **Try another design.** Immediately after adding a snowflake, press **F9** and click the thumbnail to see larger previews.
+- **Change an existing snowflake.** Select it and choose **Object → Change Snowflake Preset**. Only the active snowflake changes. This replaces the shape and ice settings, including any manual edits. The object keeps its name, radius, transforms and assigned material. Press **Ctrl+Z** to undo.
+- **Make it your own.** Edit the modifier after choosing a preset. Try lowering the arm count on **Chrysanthemum**, widening the center hole on **Compass** or changing the frost on **Coral**. Use **Cycles → Rendered** to see the ice.
+
+Objects from version 1.4 work directly. For older objects, use **Object → Upgrade Snowflakes** first.
 
 ## Choose the interface language
 
@@ -25,11 +37,11 @@ Open **Edit → Preferences → Add-ons**, expand **Snowflakes** and choose **La
 - **Auto** follows Blender’s interface language. It uses Russian for a Russian interface and English for other languages.
 - **English** and **Russian** override this setting for Snowflakes alone.
 
-The language setting updates the add-on menus, modifier panels, control labels, tooltips and transition options. You can change it without changing the geometry or material settings. Use **Object → Upgrade Snowflakes** for objects from earlier versions. The examples ship with English labels and work without the add-on. Existing object and material names stay as saved. The JSON keys use English in both modes.
+The language setting updates the add-on menus, modifier panels, control labels, tooltips and transition options. You can change it without changing the geometry or material settings. The examples ship with English labels and work without the add-on. Existing object and material names stay as saved. The JSON keys use English in both modes.
 
 ## Try the examples
 
-[Download the 33 examples](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.4.0/snowflakes-examples-1.4.0.zip) and extract this separate ZIP. Open any of the four Blender files and select an object to edit it. The node graphs are embedded, so the examples work even without the add-on.
+[Download the 33 examples](https://github.com/MariaWinged/blender-snowflakes/releases/download/v1.5.0/snowflakes-examples-1.5.0.zip) and extract this separate ZIP. Open any of the four Blender files and select an object to edit it. The node graphs are embedded, so the examples work even without the add-on.
 
 | Blender file | What to explore |
 | --- | --- |
@@ -38,7 +50,7 @@ The language setting updates the add-on menus, modifier panels, control labels, 
 | [Snowflakes-Profiles.blend](examples/Snowflakes-Profiles.blend) | Four examples of tapered arms, pyramidal tips and varying thickness |
 | [Snowflakes-24.blend](examples/Snowflakes-24.blend) | Nine decorative designs and fifteen designs with rounded branches |
 
-The [example gallery](examples/README.md) links to the JSON settings for each design. The installer contains only the add-on.
+The [example gallery](examples/README.md) links to the JSON settings for each design. The installer includes the nine built-in presets and their thumbnails. The 33 example files and scenes stay in the separate download.
 
 ![Twenty-four decorative and rounded snowflakes](examples/gallery.png)
 
@@ -118,17 +130,18 @@ For objects made with versions 1.0–1.3, select them in Object Mode and use **O
 ## Source, build and tests
 
 - [extension/__init__.py](extension/__init__.py) registers the operators and appends a local copy of the node graph to the Blender file.
+- [extension/presets.py](extension/presets.py) defines the nine designs, their English and Russian names and the inputs each preset updates.
 - [extension/i18n.py](extension/i18n.py) contains the English and Russian labels and tooltips.
 - [extension/nodes.blend](extension/nodes.blend) contains the Geometry Nodes source and profile meshes. To edit the graph, choose **File → Append → nodes.blend → NodeTree → Snowflakes • Generator**, assign the group to a modifier and open the Geometry Nodes editor.
 - [extension/blender_manifest.toml](extension/blender_manifest.toml) defines the extension version and Blender compatibility.
 
-Run `python tools/build.py` from the repository root with Python 3.11 or later. If Blender is outside your PATH, pass its executable path with `--blender`. The script checks that the ZIP contains exactly the five add-on files.
+Run `python tools/build.py` from the repository root with Python 3.11 or later. If Blender is outside your PATH, pass its executable path with `--blender`. The script checks the add-on files and the nine preset thumbnails against the package manifest in the build script.
 
 To build and validate directly with Blender, run these commands from the repository root.
 
 ```sh
 blender -b --factory-startup --command extension build --source-dir extension --output-dir .
-blender -b --factory-startup --command extension validate procedural_snowflakes-1.4.0.zip
+blender -b --factory-startup --command extension validate procedural_snowflakes-1.5.0.zip
 ```
 
 After installing the extension in Blender’s local `user_default` repository, run each test in a separate process.
@@ -137,9 +150,10 @@ After installing the extension in Blender’s local `user_default` repository, r
 blender -b --factory-startup --python-exit-code 1 -P tools/test.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_profiles.py
 blender -b --factory-startup --python-exit-code 1 -P tools/test_languages.py
+blender -b --factory-startup --python-exit-code 1 -P tools/test_presets.py
 ```
 
-[tools/test.py](tools/test.py) checks object creation, the 24 base designs, center holes and the example scene. [tools/test_profiles.py](tools/test_profiles.py) checks the linear profiles, tips, relief, mesh connectivity and the nine additional examples. It also verifies that toggling the shader pattern leaves the mesh unchanged. [tools/test_languages.py](tools/test_languages.py) checks language changes, saved settings and scene loading.
+[tools/test.py](tools/test.py) checks object creation, the 24 base designs, center holes and the example scene. [tools/test_profiles.py](tools/test_profiles.py) checks the linear profiles, tips, relief, mesh connectivity and the nine additional examples. It also verifies that toggling the shader pattern leaves the mesh unchanged. [tools/test_languages.py](tools/test_languages.py) checks language changes, saved settings and scene loading. [tools/test_presets.py](tools/test_presets.py) checks the localized names, mesh connectivity, every preset transition and compatibility with an existing scene.
 
 ## License
 
